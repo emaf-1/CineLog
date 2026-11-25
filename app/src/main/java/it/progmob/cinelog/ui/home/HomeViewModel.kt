@@ -21,7 +21,6 @@ class HomeViewModel : ViewModel() {
     private var currentSearch: String = ""
     private var currentKind: String = "all"   // "all", "f", "s"
     private var currentGenre: String = "all"
-
     fun loadContents() {
         _isLoading.value = true
 
