@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.google.firebase.firestore.FirebaseFirestore
 import it.progmob.cinelog.model.Content
 import it.progmob.cinelog.model.Review
+import java.util.Locale
 
 class DetailViewModel : ViewModel() {
 
@@ -26,7 +27,7 @@ class DetailViewModel : ViewModel() {
         db.collection("contents").document(contentId).get()
             .addOnSuccessListener { doc ->
                 val c = doc.toObject(Content::class.java)
-                if (c != null) _content.value = c!!.copy(id = doc.id)
+                if (c != null) _content.value = c.copy(id = doc.id)
             }
     }
 
@@ -37,11 +38,46 @@ class DetailViewModel : ViewModel() {
             .whereEqualTo("hidden", false)
             .get()
             .addOnSuccessListener { result ->
-                var list = result.toObjects(Review::class.java)
-                if (currentKindFilter != "all") {
-                    list = list.filter { it.kind == currentKindFilter }
+                val allReviews = result.toObjects(Review::class.java)
+
+                // 1. Calcola le medie reali su TUTTE le recensioni del film (prima del filtro UI)
+                val userReviews = allReviews.filter { it.kind != "c" }
+                val criticReviews = allReviews.filter { it.kind == "c" }
+
+                val realUserAvg = if (userReviews.isEmpty()) {
+                    0.0
+                } else {
+                    String.format(Locale.US, "%.1f", userReviews.map { it.rating }.average()).toDouble()
                 }
-                _reviews.value = list.sortedByDescending { it.createdAt }
+
+                val realCriticAvg = if (criticReviews.isEmpty()) {
+                    0.0
+                } else {
+                    String.format(Locale.US, "%.1f", criticReviews.map { it.rating }.average()).toDouble()
+                }
+
+                // 2. Aggiorna la UI e riallinea Firestore se i valori salvati erano vecchi/disallineati
+                _content.value?.let { currentContent ->
+                    if (currentContent.avgUserRating != realUserAvg || currentContent.avgCriticRating != realCriticAvg) {
+                        _content.value = currentContent.copy(
+                            avgUserRating = realUserAvg,
+                            avgCriticRating = realCriticAvg
+                        )
+                        db.collection("contents").document(contentId).update(
+                            mapOf(
+                                "avgUserRating" to realUserAvg,
+                                "avgCriticRating" to realCriticAvg
+                            )
+                        )
+                    }
+                }
+
+                // 3. Applica il filtro scelto nei RadioButton ("all", "u", "c")
+                var filteredList = allReviews
+                if (currentKindFilter != "all") {
+                    filteredList = filteredList.filter { it.kind == currentKindFilter }
+                }
+                _reviews.value = filteredList.sortedByDescending { it.createdAt }
                 _isLoading.value = false
             }
             .addOnFailureListener {
