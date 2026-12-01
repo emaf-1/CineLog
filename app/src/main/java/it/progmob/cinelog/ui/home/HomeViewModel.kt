@@ -39,7 +39,9 @@ class HomeViewModel : ViewModel() {
 
         query.get()
             .addOnSuccessListener { result ->
-                var list = result.toObjects(Content::class.java)
+                var list = result.documents.mapNotNull { doc ->
+                    doc.toObject(Content::class.java)?.copy(id = doc.id)
+                }
 
                 // filtro ricerca testo (lato client, Firestore non supporta full-text)
                 if (currentSearch.isNotBlank()) {

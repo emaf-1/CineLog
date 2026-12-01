@@ -1,0 +1,80 @@
+package it.progmob.cinelog.ui.detail
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ProgressBar
+import android.widget.RadioGroup
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import it.progmob.cinelog.R
+import it.progmob.cinelog.adapter.ReviewAdapter
+
+class DetailFragment : Fragment() {
+
+    private val viewModel: DetailViewModel by viewModels()
+    private lateinit var reviewAdapter: ReviewAdapter
+    private lateinit var contentId: String
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_detail, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        contentId = arguments?.getString("contentId") ?: return
+
+        // RecyclerView recensioni
+        reviewAdapter = ReviewAdapter()
+        val rv = view.findViewById<RecyclerView>(R.id.rv_reviews)
+        rv.layoutManager = LinearLayoutManager(requireContext())
+        rv.adapter = reviewAdapter
+
+        val progressBar = view.findViewById<ProgressBar>(R.id.detail_progress)
+
+        // Osserva content
+        viewModel.content.observe(viewLifecycleOwner) { content ->
+            view.findViewById<TextView>(R.id.detail_title).text = content.title
+            view.findViewById<TextView>(R.id.detail_meta).text =
+                "${if (content.kind == "f") "Film" else "Serie TV"} · ${content.genre} · ${content.release.take(4)}"
+            view.findViewById<TextView>(R.id.detail_director).text =
+                "Regia: ${content.director}"
+            view.findViewById<TextView>(R.id.detail_synopsis).text = content.synopsis
+            view.findViewById<TextView>(R.id.detail_avg_user).text =
+                "⭐ Pubblico: ${content.avgUserRating}"
+            view.findViewById<TextView>(R.id.detail_avg_critic).text =
+                "⭐ Critica: ${content.avgCriticRating}"
+        }
+
+        // Osserva recensioni
+        viewModel.reviews.observe(viewLifecycleOwner) { list ->
+            reviewAdapter.submitList(list)
+        }
+        viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
+            progressBar.visibility = if (loading) View.VISIBLE else View.GONE
+        }
+
+        // Filtro recensioni
+        view.findViewById<RadioGroup>(R.id.review_filter)
+            .setOnCheckedChangeListener { _, checkedId ->
+                val kind = when (checkedId) {
+                    R.id.filter_user -> "u"
+                    R.id.filter_critic -> "c"
+                    else -> "all"
+                }
+                viewModel.setReviewKindFilter(kind, contentId)
+            }
+
+        // Carica dati
+        viewModel.loadContent(contentId)
+        viewModel.loadReviews(contentId)
+    }
+}

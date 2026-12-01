@@ -9,12 +9,26 @@
         android:id="@+id/homeFragment"
         android:name="it.progmob.cinelog.ui.home.HomeFragment"
         android:label="Catalogo"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"
         android:name="it.progmob.cinelog.ui.profile.ProfileFragment"
         android:label="Profilo"
         tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="it.progmob.cinelog.ui.detail.DetailFragment"
+        android:label="Dettaglio"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="contentId"
+            app:argType="string" />
+    </fragment>
 
 </navigation>

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import it.progmob.cinelog.R
 import it.progmob.cinelog.adapter.ContentAdapter
+import androidx.navigation.fragment.findNavController
 
 class HomeFragment : Fragment() {
 
@@ -33,7 +34,10 @@ class HomeFragment : Fragment() {
 
         // RecyclerView
         adapter = ContentAdapter { content ->
-            // navigazione al dettaglio — la aggiungiamo dopo
+            val bundle = Bundle().apply {
+                putString("contentId", content.id)
+            }
+            findNavController().navigate(R.id.action_home_to_detail, bundle)
         }
         val rv = view.findViewById<RecyclerView>(R.id.rv_contents)
         rv.layoutManager = LinearLayoutManager(requireContext())
