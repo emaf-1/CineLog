@@ -43,7 +43,7 @@ class HomeViewModel : ViewModel() {
                     doc.toObject(Content::class.java)?.copy(id = doc.id)
                 }
 
-                // filtro ricerca testo (lato client, Firestore non supporta full-text)
+                // filtro ricerca testo
                 if (currentSearch.isNotBlank()) {
                     list = list.filter {
                         it.title.contains(currentSearch, ignoreCase = true)

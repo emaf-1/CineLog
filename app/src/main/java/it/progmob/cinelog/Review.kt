@@ -5,9 +5,9 @@ data class Review(
     val contentTitle: String = "",
     val userId: String = "",
     val userDisplayName: String = "",
-    val kind: String = "u",             // u = user, c = critica
-    val rating: Int = 0,                // voto da 0-10
+    val kind: String = "u",
+    val rating: Int = 0,
     val text: String = "",
-    val hidden: Boolean = false,      // true = segnalata/cancellata
+    val hidden: Boolean = false,
     val createdAt: Long = 0L
 )

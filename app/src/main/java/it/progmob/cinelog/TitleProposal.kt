@@ -3,7 +3,7 @@ package it.progmob.cinelog.model
 data class TitleProposal(
     val id: String = "",
     val title: String = "",
-    val kind: String = "f",         // f = film; s = serie
+    val kind: String = "f",
     val release: String = "",
     val director: String = "",
     val note: String = "",

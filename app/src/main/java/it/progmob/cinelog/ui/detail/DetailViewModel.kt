@@ -20,7 +20,7 @@ class DetailViewModel : ViewModel() {
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
-    private var currentKindFilter: String = "all" // "all", "u", "c"
+    private var currentKindFilter: String = "all"
 
     fun loadContent(contentId: String) {
         db.collection("contents").document(contentId).get()
