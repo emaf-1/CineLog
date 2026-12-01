@@ -49,7 +49,7 @@ class HomeViewModel : ViewModel() {
                         it.title.contains(currentSearch, ignoreCase = true)
                     }
                 }
-
+                list = list.sortedByDescending { it.release }
                 _contents.value = list
                 _isLoading.value = false
             }
