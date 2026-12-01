@@ -22,6 +22,18 @@
         tools:layout="@layout/fragment_profile" />
 
     <fragment
+        android:id="@+id/proposeFragment"
+        android:name="it.progmob.cinelog.ui.propose.ProposeFragment"
+        android:label="Proponi"
+        tools:layout="@layout/fragment_propose" />
+
+    <fragment
+        android:id="@+id/adminFragment"
+        android:name="it.progmob.cinelog.ui.admin.AdminFragment"
+        android:label="Admin"
+        tools:layout="@layout/fragment_admin" />
+
+    <fragment
         android:id="@+id/detailFragment"
         android:name="it.progmob.cinelog.ui.detail.DetailFragment"
         android:label="Dettaglio"

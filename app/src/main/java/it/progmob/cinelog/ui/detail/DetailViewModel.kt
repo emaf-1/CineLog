@@ -38,9 +38,10 @@ class DetailViewModel : ViewModel() {
             .whereEqualTo("hidden", false)
             .get()
             .addOnSuccessListener { result ->
-                val allReviews = result.toObjects(Review::class.java)
+                val allReviews = result.documents.mapNotNull { doc ->
+                    doc.toObject(Review::class.java)?.copy(id = doc.id)
+                }
 
-                // 1. Calcola le medie reali su TUTTE le recensioni del film (prima del filtro UI)
                 val userReviews = allReviews.filter { it.kind != "c" }
                 val criticReviews = allReviews.filter { it.kind == "c" }
 
@@ -56,7 +57,6 @@ class DetailViewModel : ViewModel() {
                     String.format(Locale.US, "%.1f", criticReviews.map { it.rating }.average()).toDouble()
                 }
 
-                // 2. Aggiorna la UI e riallinea Firestore se i valori salvati erano vecchi/disallineati
                 _content.value?.let { currentContent ->
                     if (currentContent.avgUserRating != realUserAvg || currentContent.avgCriticRating != realCriticAvg) {
                         _content.value = currentContent.copy(
@@ -72,7 +72,6 @@ class DetailViewModel : ViewModel() {
                     }
                 }
 
-                // 3. Applica il filtro scelto nei RadioButton ("all", "u", "c")
                 var filteredList = allReviews
                 if (currentKindFilter != "all") {
                     filteredList = filteredList.filter { it.kind == currentKindFilter }
@@ -89,5 +88,16 @@ class DetailViewModel : ViewModel() {
     fun setReviewKindFilter(kind: String, contentId: String) {
         currentKindFilter = kind
         loadReviews(contentId)
+    }
+
+    fun reportReview(contentId: String, reviewId: String, onSuccess: () -> Unit) {
+        if (reviewId.isBlank()) return
+        db.collection("contents").document(contentId)
+            .collection("reviews").document(reviewId)
+            .update("reported", true)
+            .addOnSuccessListener {
+                loadReviews(contentId)
+                onSuccess()
+            }
     }
 }

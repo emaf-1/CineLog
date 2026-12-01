@@ -8,6 +8,7 @@ data class Review(
     val kind: String = "u",
     val rating: Int = 0,
     val text: String = "",
+    val reported: Boolean = false,
     val hidden: Boolean = false,
     val createdAt: Long = 0L
 )

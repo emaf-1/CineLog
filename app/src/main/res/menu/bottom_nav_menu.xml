@@ -11,4 +11,15 @@
         android:icon="@android:drawable/ic_menu_myplaces"
         android:title="Profilo" />
 
+    <item
+        android:id="@+id/proposeFragment"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="Proponi"
+        android:visible="false" />
+
+    <item
+        android:id="@+id/adminFragment"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="Admin"
+        android:visible="false" />
 </menu>

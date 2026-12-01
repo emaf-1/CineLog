@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -33,7 +32,6 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
         adapter = UserReviewAdapter(
             onDelete = { review ->
                 AlertDialog.Builder(requireContext())
@@ -53,19 +51,16 @@ class ProfileFragment : Fragment() {
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
 
-
         viewModel.user.observe(viewLifecycleOwner) { user ->
             view.findViewById<TextView>(R.id.profile_name).text = user.displayName
             view.findViewById<TextView>(R.id.profile_email).text = user.email
             view.findViewById<TextView>(R.id.profile_role).text = "Ruolo: ${user.role}"
         }
 
-
         viewModel.reviews.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
         }
 
-        // Logout
         view.findViewById<Button>(R.id.btn_logout).setOnClickListener {
             AuthUI.getInstance().signOut(requireContext()).addOnCompleteListener {
                 startActivity(Intent(requireContext(), WelcomeActivity::class.java))
