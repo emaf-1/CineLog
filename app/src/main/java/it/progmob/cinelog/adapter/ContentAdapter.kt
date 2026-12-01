@@ -32,7 +32,7 @@ class ContentAdapter(
         holder.title.text = content.title
         holder.kind.text = if (content.kind == "f") "Film" else "Serie TV"
         holder.genre.text = content.genre
-        holder.year.text = content.release.take(4)  // solo l'anno
+        holder.year.text = content.release.take(10)
         holder.itemView.setOnClickListener { onClick(content) }
     }
 
