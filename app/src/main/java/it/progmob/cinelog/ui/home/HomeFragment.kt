@@ -32,7 +32,7 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // RecyclerView
+
         adapter = ContentAdapter { content ->
             val bundle = Bundle().apply {
                 putString("contentId", content.id)
@@ -43,10 +43,10 @@ class HomeFragment : Fragment() {
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
 
-        // ProgressBar
+
         val progressBar = view.findViewById<ProgressBar>(R.id.progress_bar)
 
-        // Osserva i dati dal ViewModel
+
         viewModel.contents.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
         }
@@ -54,7 +54,7 @@ class HomeFragment : Fragment() {
             progressBar.visibility = if (loading) View.VISIBLE else View.GONE
         }
 
-        // SearchView
+
         val searchView = view.findViewById<SearchView>(R.id.search_view)
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
@@ -67,7 +67,7 @@ class HomeFragment : Fragment() {
             }
         })
 
-        // Spinner tipo (Film / Serie / Tutti)
+
         val kindSpinner = view.findViewById<Spinner>(R.id.spinner_kind)
         val kindOptions = listOf("Tutti", "Film", "Serie TV")
         val kindAdapter = ArrayAdapter(requireContext(),
@@ -86,7 +86,7 @@ class HomeFragment : Fragment() {
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
 
-        // Spinner genere
+
         val genreSpinner = view.findViewById<Spinner>(R.id.spinner_genre)
         val genreOptions = listOf("Tutti", "Fantascienza", "Crime", "Dramma",
             "Commedia", "Horror", "Animazione", "Thriller", "Azione")
@@ -101,8 +101,6 @@ class HomeFragment : Fragment() {
             }
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
-
-        // carica i dati
         viewModel.loadContents()
     }
 }

@@ -23,7 +23,7 @@ class WelcomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome)
 
-        // utente loggato--> MainActivity
+
         if (FirebaseAuth.getInstance().currentUser != null) {
             goToMain()
             return
@@ -49,7 +49,7 @@ class WelcomeActivity : AppCompatActivity() {
             val db = FirebaseFirestore.getInstance()
             val userRef = db.collection("users").document(firebaseUser.uid)
 
-            // se non esiste crea user su firestore
+
             userRef.get().addOnSuccessListener { document ->
                 if (!document.exists()) {
                     val newUser = User(

@@ -33,7 +33,7 @@ class ProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Adapter recensioni
+
         adapter = UserReviewAdapter(
             onDelete = { review ->
                 AlertDialog.Builder(requireContext())
@@ -53,14 +53,14 @@ class ProfileFragment : Fragment() {
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = adapter
 
-        // Osserva utente
+
         viewModel.user.observe(viewLifecycleOwner) { user ->
             view.findViewById<TextView>(R.id.profile_name).text = user.displayName
             view.findViewById<TextView>(R.id.profile_email).text = user.email
             view.findViewById<TextView>(R.id.profile_role).text = "Ruolo: ${user.role}"
         }
 
-        // Osserva recensioni
+
         viewModel.reviews.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
         }

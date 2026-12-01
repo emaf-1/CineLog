@@ -31,16 +31,12 @@ class DetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         contentId = arguments?.getString("contentId") ?: return
-
-        // RecyclerView recensioni
         reviewAdapter = ReviewAdapter()
         val rv = view.findViewById<RecyclerView>(R.id.rv_reviews)
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = reviewAdapter
-
         val progressBar = view.findViewById<ProgressBar>(R.id.detail_progress)
 
-        // Osserva content
         viewModel.content.observe(viewLifecycleOwner) { content ->
             view.findViewById<TextView>(R.id.detail_title).text = content.title
             view.findViewById<TextView>(R.id.detail_meta).text =
@@ -53,16 +49,12 @@ class DetailFragment : Fragment() {
             view.findViewById<TextView>(R.id.detail_avg_critic).text =
                 "⭐ Critica: ${content.avgCriticRating}"
         }
-
-        // Osserva recensioni
         viewModel.reviews.observe(viewLifecycleOwner) { list ->
             reviewAdapter.submitList(list)
         }
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
             progressBar.visibility = if (loading) View.VISIBLE else View.GONE
         }
-
-        // Filtro recensioni
         view.findViewById<RadioGroup>(R.id.review_filter)
             .setOnCheckedChangeListener { _, checkedId ->
                 val kind = when (checkedId) {
@@ -72,8 +64,6 @@ class DetailFragment : Fragment() {
                 }
                 viewModel.setReviewKindFilter(kind, contentId)
             }
-
-        // Carica dati
         viewModel.loadContent(contentId)
         viewModel.loadReviews(contentId)
 

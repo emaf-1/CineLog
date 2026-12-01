@@ -17,9 +17,9 @@ class HomeViewModel : ViewModel() {
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
-    // filtri correnti
+
     private var currentSearch: String = ""
-    private var currentKind: String = "all"   // "all", "f", "s"
+    private var currentKind: String = "all"
     private var currentGenre: String = "all"
     fun loadContents() {
         _isLoading.value = true
@@ -27,12 +27,12 @@ class HomeViewModel : ViewModel() {
         var query: Query = db.collection("contents")
             .whereEqualTo("status", "approved")
 
-        // filtro kind
+
         if (currentKind != "all") {
             query = query.whereEqualTo("kind", currentKind)
         }
 
-        // filtro genere
+
         if (currentGenre != "all") {
             query = query.whereEqualTo("genre", currentGenre)
         }
