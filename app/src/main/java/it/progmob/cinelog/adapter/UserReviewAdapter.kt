@@ -12,7 +12,6 @@ import it.progmob.cinelog.R
 import it.progmob.cinelog.model.Review
 
 class UserReviewAdapter(
-    private val onEdit: (Review) -> Unit,
     private val onDelete: (Review) -> Unit
 ) : ListAdapter<Review, UserReviewAdapter.ViewHolder>(DiffCallback()) {
 
@@ -20,7 +19,6 @@ class UserReviewAdapter(
         val contentId: TextView = itemView.findViewById(R.id.user_review_content)
         val rating: TextView = itemView.findViewById(R.id.user_review_rating)
         val text: TextView = itemView.findViewById(R.id.user_review_text)
-        val btnEdit: ImageButton = itemView.findViewById(R.id.btn_edit_review)
         val btnDelete: ImageButton = itemView.findViewById(R.id.btn_delete_review)
     }
 
@@ -35,7 +33,6 @@ class UserReviewAdapter(
         holder.contentId.text = review.contentTitle.ifEmpty { review.contentId }
         holder.rating.text = "★ ${review.rating}/10"
         holder.text.text = review.text
-        holder.btnEdit.setOnClickListener { onEdit(review) }
         holder.btnDelete.setOnClickListener { onDelete(review) }
     }
 

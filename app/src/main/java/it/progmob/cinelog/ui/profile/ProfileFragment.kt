@@ -35,10 +35,6 @@ class ProfileFragment : Fragment() {
 
         // Adapter recensioni
         adapter = UserReviewAdapter(
-            onEdit = { review ->
-                // navigazione a edit — la aggiungiamo dopo
-                Toast.makeText(requireContext(), "Modifica in arrivo", Toast.LENGTH_SHORT).show()
-            },
             onDelete = { review ->
                 AlertDialog.Builder(requireContext())
                     .setTitle("Elimina recensione")
