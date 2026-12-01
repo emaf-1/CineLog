@@ -72,7 +72,7 @@ class WriteReviewFragment : Fragment() {
                     kind = kind,
                     rating = rating,
                     text = text,
-                    isHidden = false,
+                    hidden = false,
                     createdAt = System.currentTimeMillis()
                 )
 
@@ -93,7 +93,7 @@ class WriteReviewFragment : Fragment() {
 
     private fun updateAvgRating(contentId: String, kind: String) {
         val reviewsRef = db.collection("contents").document(contentId).collection("reviews")
-        reviewsRef.whereEqualTo("kind", kind).whereEqualTo("isHidden", false).get()
+        reviewsRef.whereEqualTo("kind", kind).get()
             .addOnSuccessListener { result ->
                 val ratings = result.documents.mapNotNull { it.getLong("rating")?.toInt() }
                 if (ratings.isEmpty()) return@addOnSuccessListener

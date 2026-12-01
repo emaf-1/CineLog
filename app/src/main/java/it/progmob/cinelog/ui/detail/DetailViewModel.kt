@@ -34,7 +34,7 @@ class DetailViewModel : ViewModel() {
         _isLoading.value = true
         db.collection("contents").document(contentId)
             .collection("reviews")
-            .whereEqualTo("isHidden", false)
+            .whereEqualTo("hidden", false)
             .get()
             .addOnSuccessListener { result ->
                 var list = result.toObjects(Review::class.java)
