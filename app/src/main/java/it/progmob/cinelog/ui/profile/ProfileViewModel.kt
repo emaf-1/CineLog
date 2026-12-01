@@ -45,9 +45,40 @@ class ProfileViewModel : ViewModel() {
     }
 
     fun deleteReview(review: Review, onComplete: () -> Unit) {
-        db.collection("contents").document(review.contentId)
-            .collection("reviews").document(review.id)
-            .delete()
-            .addOnSuccessListener { onComplete() }
+        val contentRef = db.collection("contents").document(review.contentId)
+        val reviewRef = contentRef.collection("reviews").document(review.id)
+
+
+        reviewRef.delete()
+            .addOnSuccessListener {
+                // 2. Recupera le recensioni rimaste dello stesso tipo ("u" o "c") e non nascoste
+                contentRef.collection("reviews")
+                    .whereEqualTo("kind", review.kind)
+                    .whereEqualTo("hidden", false)
+                    .get()
+                    .addOnSuccessListener { snapshot ->
+                        val remainingReviews = snapshot.toObjects(Review::class.java)
+
+
+                        val newAvg = if (remainingReviews.isEmpty()) {
+                            0.0
+                        } else {
+                            remainingReviews.map { it.rating }.average()
+                        }
+
+
+                        val ratingField = if (review.kind == "c") {
+                            "avgCriticRating"
+                        } else {
+                            "avgUserRating"
+                        }
+
+
+                        contentRef.update(ratingField, newAvg)
+                            .addOnSuccessListener { onComplete() }
+                            .addOnFailureListener { onComplete() }
+                    }
+                    .addOnFailureListener { onComplete() }
+            }
     }
 }
