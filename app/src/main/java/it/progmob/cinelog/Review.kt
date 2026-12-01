@@ -1,8 +1,8 @@
 package it.progmob.cinelog.model
-import com.google.firebase.firestore.PropertyName
 data class Review(
     val id: String = "",
     val contentId: String = "",
+    val contentTitle: String = "",
     val userId: String = "",
     val userDisplayName: String = "",
     val kind: String = "u",             // u = user, c = critica

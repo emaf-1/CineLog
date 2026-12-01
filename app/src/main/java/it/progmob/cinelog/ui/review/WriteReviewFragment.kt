@@ -60,34 +60,40 @@ class WriteReviewFragment : Fragment() {
             val uid = UserRepository.getCurrentUid() ?: return@setOnClickListener
             val rating = seekBar.progress
 
-            UserRepository.getCurrentUserRole { role ->
-                val kind = if (role == "critica") "c" else "u"
-                val displayName = com.google.firebase.auth.FirebaseAuth
-                    .getInstance().currentUser?.displayName ?: "Utente"
+            db.collection("contents").document(contentId).get()
+                .addOnSuccessListener { doc ->
+                    val contentTitle = doc.getString("title") ?: ""
 
-                val review = Review(
-                    contentId = contentId,
-                    userId = uid,
-                    userDisplayName = displayName,
-                    kind = kind,
-                    rating = rating,
-                    text = text,
-                    hidden = false,
-                    createdAt = System.currentTimeMillis()
-                )
+                    UserRepository.getCurrentUserRole { role ->
+                        val kind = if (role == "critica") "c" else "u"
+                        val displayName = com.google.firebase.auth.FirebaseAuth
+                            .getInstance().currentUser?.displayName ?: "Utente"
 
-                db.collection("contents").document(contentId)
-                    .collection("reviews")
-                    .add(review)
-                    .addOnSuccessListener {
-                        updateAvgRating(contentId, kind)
-                        Toast.makeText(requireContext(), "Recensione pubblicata!", Toast.LENGTH_SHORT).show()
-                        findNavController().popBackStack()
+                        val review = Review(
+                            contentId = contentId,
+                            contentTitle = contentTitle,
+                            userId = uid,
+                            userDisplayName = displayName,
+                            kind = kind,
+                            rating = rating,
+                            text = text,
+                            hidden = false,
+                            createdAt = System.currentTimeMillis()
+                        )
+
+                        db.collection("contents").document(contentId)
+                            .collection("reviews")
+                            .add(review)
+                            .addOnSuccessListener {
+                                updateAvgRating(contentId, kind)
+                                Toast.makeText(requireContext(), "Recensione pubblicata!", Toast.LENGTH_SHORT).show()
+                                findNavController().popBackStack()
+                            }
+                            .addOnFailureListener {
+                                Toast.makeText(requireContext(), "Errore, riprova", Toast.LENGTH_SHORT).show()
+                            }
                     }
-                    .addOnFailureListener {
-                        Toast.makeText(requireContext(), "Errore, riprova", Toast.LENGTH_SHORT).show()
-                    }
-            }
+                }
         }
     }
 
