@@ -9,6 +9,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import it.progmob.cinelog.R
 import it.progmob.cinelog.model.Content
+import coil.load
+import android.widget.ImageView
 
 class ContentAdapter(
     private val onClick: (Content) -> Unit
@@ -19,6 +21,7 @@ class ContentAdapter(
         val kind: TextView = itemView.findViewById(R.id.item_kind)
         val genre: TextView = itemView.findViewById(R.id.item_genre)
         val year: TextView = itemView.findViewById(R.id.item_year)
+        val poster: ImageView = itemView.findViewById(R.id.item_poster)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContentViewHolder {
@@ -33,6 +36,11 @@ class ContentAdapter(
         holder.kind.text = if (content.kind == "f") "Film" else "Serie TV"
         holder.genre.text = content.genre
         holder.year.text = content.release.take(10)
+
+        holder.poster.load(content.posterUrl.ifBlank { null }) {
+            placeholder(R.drawable.ic_poster_placeholder)
+            error(R.drawable.ic_poster_placeholder)
+        }
         holder.itemView.setOnClickListener { onClick(content) }
     }
 

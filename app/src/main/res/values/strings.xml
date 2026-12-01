@@ -9,4 +9,7 @@
     <!-- main activity -->
     <string name="welcome_message">Benvenuto su CineLog!</string>
     <string name="logout_button">Logout</string>
+
+     <!--posters-->
+    <string name="poster_desc">Locandina</string>
 </resources>
