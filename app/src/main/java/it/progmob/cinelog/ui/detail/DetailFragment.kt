@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import it.progmob.cinelog.R
 import it.progmob.cinelog.adapter.ReviewAdapter
-
+import androidx.navigation.fragment.findNavController
 class DetailFragment : Fragment() {
 
     private val viewModel: DetailViewModel by viewModels()
@@ -76,5 +76,11 @@ class DetailFragment : Fragment() {
         // Carica dati
         viewModel.loadContent(contentId)
         viewModel.loadReviews(contentId)
+
+        view.findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fab_add_review)
+            .setOnClickListener {
+                val bundle = Bundle().apply { putString("contentId", contentId) }
+                findNavController().navigate(R.id.action_detail_to_write_review, bundle)
+            }
     }
 }

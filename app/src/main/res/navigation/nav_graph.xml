@@ -29,6 +29,19 @@
         <argument
             android:name="contentId"
             app:argType="string" />
+        <action
+            android:id="@+id/action_detail_to_write_review"
+            app:destination="@id/writeReviewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writeReviewFragment"
+        android:name="it.progmob.cinelog.ui.review.WriteReviewFragment"
+        android:label="Scrivi recensione"
+        tools:layout="@layout/fragment_write_review">
+        <argument
+            android:name="contentId"
+            app:argType="string" />
     </fragment>
 
 </navigation>
