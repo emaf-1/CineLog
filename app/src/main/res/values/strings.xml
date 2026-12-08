@@ -12,4 +12,6 @@
 
      <!--posters-->
     <string name="poster_desc">Locandina</string>
+
+    <string name="dot_separator" translatable="false"> · </string>
 </resources>
