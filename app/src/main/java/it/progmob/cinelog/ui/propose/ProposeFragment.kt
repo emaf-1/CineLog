@@ -47,8 +47,7 @@ class ProposeFragment : Fragment() {
         val rv = view.findViewById<RecyclerView>(R.id.rv_my_proposals)
 
         val genres = listOf(
-            "Fantascienza", "Crime", "Dramma", "Commedia",
-            "Horror", "Animazione", "Thriller", "Azione"
+            "Avventura", "Azione", "Commedia",  "Crime", "Documentario", "Dramma", "Fantascienza", "Fantasy", "Giallo", "Horror", "Sentimentale", "Storico", "Thriller"
         )
         val genreAdapter = ArrayAdapter(
             requireContext(), android.R.layout.simple_spinner_item, genres
