@@ -1,17 +1,72 @@
 <resources>
     <string name="app_name">CineLog</string>
 
-    <!-- sign up e sign in diventano login e register -->
+    <!-- FirebaseUI overrides -->
     <string name="fui_sign_in_default">Login</string>
     <string name="fui_title_register_email">Register</string>
     <string name="fui_sign_in_with_email">Login con email</string>
 
-    <!-- main activity -->
+    <!-- Welcome & Auth -->
     <string name="welcome_message">Benvenuto su CineLog!</string>
+    <string name="welcome_subtitle">Recensisci film e serie TV, scopri i voti del pubblico e della critica.</string>
+    <string name="btn_login_register">Accedi / Registrati</string>
+    <string name="btn_continue_guest">Continua come Ospite (Guest)</string>
     <string name="logout_button">Logout</string>
+    <string name="default_user_name">Utente</string>
+    <string name="guest_mode_title">Modalità Ospite</string>
+    <string name="guest_mode_subtitle">Accedi o registrati per scrivere recensioni e segnalare contenuti.</string>
+    <string name="role_format">Ruolo: %1$s</string>
 
-     <!--posters-->
+    <!-- Bottom Navigation -->
+    <string name="nav_catalog">Catalogo</string>
+    <string name="nav_directors">Registi</string>
+    <string name="nav_propose">Proponi</string>
+    <string name="nav_admin">Admin</string>
+    <string name="nav_profile">Profilo</string>
+    <string name="label_detail">Dettaglio</string>
+    <string name="label_write_review">Scrivi recensione</string>
+
+    <!-- Contenuti e Dettaglio -->
     <string name="poster_desc">Locandina</string>
+    <string name="kind_film">Film</string>
+    <string name="kind_series">Serie TV</string>
+    <string name="director_format">Regia: %1$s</string>
+    <string name="avg_user_format">⭐ Pubblico: %1$.1f</string>
+    <string name="avg_critic_format">⭐ Critica: %1$.1f</string>
+
+    <!-- Segnalazioni e Profilo -->
+    <string name="dialog_report_title">Segnala recensione</string>
+    <string name="dialog_report_msg">Vuoi segnalare questa recensione agli amministratori?</string>
+    <string name="action_report">Segnala</string>
+    <string name="toast_review_reported">Recensione segnalata</string>
+    <string name="dialog_delete_review_title">Elimina recensione</string>
+    <string name="dialog_delete_review_msg">Sei sicuro di voler eliminare questa recensione?</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_cancel">Annulla</string>
+
+    <!-- Admin -->
+    <string name="tab_proposals">Proposte</string>
+    <string name="tab_reported">Segnalate</string>
+    <string name="tab_hidden">Nascoste</string>
+    <string name="tab_users">Utenti</string>
+    <string name="admin_empty">Nessun elemento in questa sezione.</string>
+    <string name="toast_proposal_approved">Contenuto approvato e pubblicato</string>
+    <string name="toast_proposal_rejected">Proposta rifiutata ed eliminata</string>
+    <string name="toast_review_hidden">Recensione nascosta</string>
+    <string name="toast_report_ignored">Segnalazione ignorata</string>
+    <string name="toast_review_restored">Recensione ripristinata</string>
+    <string name="btn_promote_critic">Promuovi a Critica</string>
+    <string name="btn_demote_user">Retrocedi a User</string>
+    <string name="toast_role_updated">Ruolo di %1$s aggiornato a %2$s</string>
+
+    <!-- Registi -->
+    <string name="search_director_hint">Cerca regista...</string>
+    <string name="no_directors_found">Nessun regista trovato.</string>
+    <string name="director_filmography_title">Filmografia di %1$s</string>
+    <plurals name="director_titles_count">
+        <item quantity="one">%d titolo</item>
+        <item quantity="other">%d titoli</item>
+    </plurals>
 
     <string name="dot_separator" translatable="false"> · </string>
 </resources>

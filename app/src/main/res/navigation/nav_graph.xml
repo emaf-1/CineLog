@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="it.progmob.cinelog.ui.home.HomeFragment"
-        android:label="Catalogo"
+        android:label="@string/nav_catalog"
         tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_home_to_detail"
@@ -16,27 +16,50 @@
     </fragment>
 
     <fragment
+        android:id="@+id/directorsFragment"
+        android:name="it.progmob.cinelog.ui.directors.DirectorsFragment"
+        android:label="@string/nav_directors"
+        tools:layout="@layout/fragment_directors">
+        <action
+            android:id="@+id/action_directors_to_director_contents"
+            app:destination="@id/directorContentsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/directorContentsFragment"
+        android:name="it.progmob.cinelog.ui.directors.DirectorContentsFragment"
+        android:label="@string/nav_directors"
+        tools:layout="@layout/fragment_director_contents">
+        <argument
+            android:name="directorName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_director_contents_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
         android:id="@+id/profileFragment"
         android:name="it.progmob.cinelog.ui.profile.ProfileFragment"
-        android:label="Profilo"
+        android:label="@string/nav_profile"
         tools:layout="@layout/fragment_profile" />
 
     <fragment
         android:id="@+id/proposeFragment"
         android:name="it.progmob.cinelog.ui.propose.ProposeFragment"
-        android:label="Proponi"
+        android:label="@string/nav_propose"
         tools:layout="@layout/fragment_propose" />
 
     <fragment
         android:id="@+id/adminFragment"
         android:name="it.progmob.cinelog.ui.admin.AdminFragment"
-        android:label="Admin"
+        android:label="@string/nav_admin"
         tools:layout="@layout/fragment_admin" />
 
     <fragment
         android:id="@+id/detailFragment"
         android:name="it.progmob.cinelog.ui.detail.DetailFragment"
-        android:label="Dettaglio"
+        android:label="@string/label_detail"
         tools:layout="@layout/fragment_detail">
         <argument
             android:name="contentId"
@@ -49,7 +72,7 @@
     <fragment
         android:id="@+id/writeReviewFragment"
         android:name="it.progmob.cinelog.ui.review.WriteReviewFragment"
-        android:label="Scrivi recensione"
+        android:label="@string/label_write_review"
         tools:layout="@layout/fragment_write_review">
         <argument
             android:name="contentId"

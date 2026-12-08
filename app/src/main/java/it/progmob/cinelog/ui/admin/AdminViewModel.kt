@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.google.firebase.firestore.FirebaseFirestore
 import it.progmob.cinelog.model.Content
 import it.progmob.cinelog.model.Review
+import it.progmob.cinelog.model.User
 
 class AdminViewModel : ViewModel() {
 
@@ -19,6 +20,9 @@ class AdminViewModel : ViewModel() {
 
     private val _hiddenReviews = MutableLiveData<List<Review>>()
     val hiddenReviews: LiveData<List<Review>> = _hiddenReviews
+
+    private val _users = MutableLiveData<List<User>>()
+    val users: LiveData<List<User>> = _users
 
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
@@ -138,6 +142,34 @@ class AdminViewModel : ViewModel() {
             .addOnSuccessListener {
                 loadHiddenReviews()
                 onDone()
+            }
+    }
+
+    fun loadUsers() {
+        _isLoading.value = true
+        db.collection("users")
+            .get()
+            .addOnSuccessListener { result ->
+                val list = result.documents.mapNotNull { doc ->
+                    doc.toObject(User::class.java)?.copy(uid = doc.id)
+                }.sortedBy { it.displayName.lowercase() }
+                _users.value = list
+                _isLoading.value = false
+            }
+            .addOnFailureListener {
+                _users.value = emptyList()
+                _isLoading.value = false
+            }
+    }
+
+    fun toggleUserRole(user: User, onDone: (String) -> Unit) {
+        if (user.role == "admin") return
+        val newRole = if (user.role == "critica") "user" else "critica"
+        db.collection("users").document(user.uid)
+            .update("role", newRole)
+            .addOnSuccessListener {
+                loadUsers()
+                onDone(newRole)
             }
     }
 }

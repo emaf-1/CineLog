@@ -1,46 +1,45 @@
 package it.progmob.cinelog
 
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
-import it.progmob.cinelog.model.User
+import it.progmob.cinelog.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val viewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
 
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav)
-        bottomNav.setupWithNavController(navController)
-        bottomNav.setOnItemReselectedListener { item ->
+        binding.bottomNav.setupWithNavController(navController)
+        binding.bottomNav.setOnItemReselectedListener { item ->
             navController.popBackStack(item.itemId, inclusive = false)
         }
 
-        loadUserRoleAndUpdateMenu(bottomNav)
-    }
+        viewModel.userRole.observe(this) { role ->
+            val menu = binding.bottomNav.menu
+            menu.findItem(R.id.proposeFragment)?.isVisible = (role == "critica" || role == "admin")
+            menu.findItem(R.id.adminFragment)?.isVisible = (role == "admin")
 
-    private fun loadUserRoleAndUpdateMenu(bottomNav: BottomNavigationView) {
-        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
-
-        FirebaseFirestore.getInstance()
-            .collection("users")
-            .document(uid)
-            .get()
-            .addOnSuccessListener { document ->
-                val user = document.toObject(User::class.java)
-                val role = user?.role ?: "user"
-
-                val menu = bottomNav.menu
-                menu.findItem(R.id.proposeFragment)?.isVisible = (role == "critica" || role == "admin")
-                menu.findItem(R.id.adminFragment)?.isVisible = (role == "admin")
+            // Protezione navigazione se il ruolo cambia mentre si è nella schermata
+            val currentDest = navController.currentDestination?.id
+            if (currentDest == R.id.proposeFragment && role != "critica" && role != "admin") {
+                navController.navigate(R.id.homeFragment)
+            } else if (currentDest == R.id.adminFragment && role != "admin") {
+                navController.navigate(R.id.homeFragment)
             }
+        }
+
+        viewModel.observeUserRole()
     }
 }

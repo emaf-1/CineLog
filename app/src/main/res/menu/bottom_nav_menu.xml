@@ -4,22 +4,28 @@
     <item
         android:id="@+id/homeFragment"
         android:icon="@android:drawable/ic_menu_gallery"
-        android:title="Catalogo" />
+        android:title="@string/nav_catalog" />
 
     <item
-        android:id="@+id/profileFragment"
-        android:icon="@android:drawable/ic_menu_myplaces"
-        android:title="Profilo" />
+        android:id="@+id/directorsFragment"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="@string/nav_directors" />
 
     <item
         android:id="@+id/proposeFragment"
         android:icon="@android:drawable/ic_menu_add"
-        android:title="Proponi"
+        android:title="@string/nav_propose"
         android:visible="false" />
 
     <item
         android:id="@+id/adminFragment"
         android:icon="@android:drawable/ic_menu_manage"
-        android:title="Admin"
+        android:title="@string/nav_admin"
         android:visible="false" />
+
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/nav_profile" />
+
 </menu>

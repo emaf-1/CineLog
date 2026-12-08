@@ -2,7 +2,6 @@ package it.progmob.cinelog.ui.auth
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.firebase.ui.auth.AuthUI
 import com.firebase.ui.auth.FirebaseAuthUIActivityResultContract
@@ -11,30 +10,45 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import it.progmob.cinelog.MainActivity
 import it.progmob.cinelog.R
+import it.progmob.cinelog.databinding.ActivityWelcomeBinding
 import it.progmob.cinelog.model.User
 
 class WelcomeActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityWelcomeBinding
+
     private val signInLauncher = registerForActivityResult(
         FirebaseAuthUIActivityResultContract()
-    ) { res -> this.onSignInResult(res) }
+    ) { res -> onSignInResult(res) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_welcome)
-
+        binding = ActivityWelcomeBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         if (FirebaseAuth.getInstance().currentUser != null) {
             goToMain()
             return
         }
 
-        // login
+        binding.btnWelcomeLogin.setOnClickListener {
+            launchFirebaseSignIn()
+        }
+
+        binding.btnWelcomeGuest.setOnClickListener {
+            goToMain()
+        }
+
+        if (intent.getBooleanExtra(EXTRA_START_LOGIN, false)) {
+            launchFirebaseSignIn()
+        }
+    }
+
+    private fun launchFirebaseSignIn() {
         val providers = arrayListOf(
             AuthUI.IdpConfig.EmailBuilder().build(),
             AuthUI.IdpConfig.GoogleBuilder().build()
         )
-
         val signInIntent = AuthUI.getInstance()
             .createSignInIntentBuilder()
             .setAvailableProviders(providers)
@@ -45,16 +59,16 @@ class WelcomeActivity : AppCompatActivity() {
 
     private fun onSignInResult(result: FirebaseAuthUIAuthenticationResult) {
         if (result.resultCode == RESULT_OK) {
-            val firebaseUser = FirebaseAuth.getInstance().currentUser!!
-            val db = FirebaseFirestore.getInstance()
-            val userRef = db.collection("users").document(firebaseUser.uid)
-
+            val firebaseUser = FirebaseAuth.getInstance().currentUser ?: return
+            val userRef = FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(firebaseUser.uid)
 
             userRef.get().addOnSuccessListener { document ->
                 if (!document.exists()) {
                     val newUser = User(
                         uid = firebaseUser.uid,
-                        displayName = firebaseUser.displayName ?: "",
+                        displayName = firebaseUser.displayName ?: getString(R.string.default_user_name),
                         email = firebaseUser.email ?: "",
                         role = "user",
                         createdAt = System.currentTimeMillis()
@@ -69,5 +83,9 @@ class WelcomeActivity : AppCompatActivity() {
     private fun goToMain() {
         startActivity(Intent(this, MainActivity::class.java))
         finish()
+    }
+
+    companion object {
+        const val EXTRA_START_LOGIN = "extra_start_login"
     }
 }
