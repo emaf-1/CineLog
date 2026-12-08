@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import coil.load
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -74,9 +75,14 @@ class DetailFragment : Fragment() {
             binding.detailDirector.text = getString(R.string.director_format, content.director)
             binding.detailSynopsis.text = content.synopsis
             binding.detailAvgUser.text = getString(R.string.avg_user_format, content.avgUserRating)
-            binding.detailAvgCritic.text = getString(R.string.avg_critic_format, content.avgCriticRating)
-        }
+            binding.detailAvgCritic.text =
+                getString(R.string.avg_critic_format, content.avgCriticRating)
 
+            binding.itemPoster.load(content.posterUrl.trim().ifEmpty { null }) {
+                placeholder(R.drawable.ic_launcher_background)
+                error(R.drawable.ic_launcher_background)
+            }
+        }
         viewModel.reviews.observe(viewLifecycleOwner) { list ->
             reviewAdapter.submitList(list)
         }
@@ -109,3 +115,5 @@ class DetailFragment : Fragment() {
         _binding = null
     }
 }
+
+

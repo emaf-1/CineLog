@@ -9,28 +9,52 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="12dp">
 
-        <TextView
-            android:id="@+id/detail_title"
+        <!-- Intestazione: scritte a sinistra, locandina a destra -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/detail_meta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="13sp" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/detail_director"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="13sp" />
+                <TextView
+                    android:id="@+id/detail_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/detail_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/detail_director"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/item_poster"
+                android:layout_width="75dp"
+                android:layout_height="96dp"
+                android:contentDescription="@string/poster_desc"
+                android:scaleType="centerCrop" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/detail_synopsis"
@@ -42,8 +66,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/detail_avg_user"
@@ -75,29 +99,29 @@
             android:id="@+id/review_filter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="8dp">
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/filter_all"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tutte"
-                android:checked="true" />
+                android:checked="true"
+                android:text="Tutte" />
 
             <RadioButton
                 android:id="@+id/filter_user"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pubblico"
-                android:layout_marginStart="12dp" />
+                android:layout_marginStart="12dp"
+                android:text="Pubblico" />
 
             <RadioButton
                 android:id="@+id/filter_critic"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Critica"
-                android:layout_marginStart="12dp" />
+                android:layout_marginStart="12dp"
+                android:text="Critica" />
 
         </RadioGroup>
 
@@ -121,8 +145,8 @@
             android:id="@+id/rv_reviews"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:nestedScrollingEnabled="false" />
 
     </LinearLayout>
 
