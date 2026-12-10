@@ -1,14 +1,20 @@
 package it.progmob.cinelog.ui.detail
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import coil.load
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.MenuHost
+import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.FirebaseAuth
@@ -37,6 +43,8 @@ class DetailFragment : Fragment() {
 
         contentId = arguments?.getString("contentId") ?: return
         val isLoggedIn = FirebaseAuth.getInstance().currentUser != null
+
+        setupToolbarMenu()
 
         reviewAdapter = ReviewAdapter(
             onReportClick = if (isLoggedIn) {
@@ -75,14 +83,9 @@ class DetailFragment : Fragment() {
             binding.detailDirector.text = getString(R.string.director_format, content.director)
             binding.detailSynopsis.text = content.synopsis
             binding.detailAvgUser.text = getString(R.string.avg_user_format, content.avgUserRating)
-            binding.detailAvgCritic.text =
-                getString(R.string.avg_critic_format, content.avgCriticRating)
-
-            binding.itemPoster.load(content.posterUrl.trim().ifEmpty { null }) {
-                placeholder(R.drawable.ic_launcher_background)
-                error(R.drawable.ic_launcher_background)
-            }
+            binding.detailAvgCritic.text = getString(R.string.avg_critic_format, content.avgCriticRating)
         }
+
         viewModel.reviews.observe(viewLifecycleOwner) { list ->
             reviewAdapter.submitList(list)
         }
@@ -110,10 +113,50 @@ class DetailFragment : Fragment() {
         viewModel.loadReviews(contentId)
     }
 
+    private fun setupToolbarMenu() {
+        val menuHost: MenuHost = requireActivity()
+        menuHost.addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_detail, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.action_share -> {
+                        shareCurrentContent()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
+    private fun shareCurrentContent() {
+        val content = viewModel.content.value ?: return
+        val year = content.release.take(4).ifBlank { "N/D" }
+        val shareText = getString(
+            R.string.share_content_body,
+            content.title,
+            year,
+            content.director,
+            content.avgUserRating,
+            content.avgCriticRating,
+            content.synopsis
+        )
+
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_content_subject, content.title))
+            putExtra(Intent.EXTRA_TEXT, shareText)
+        }
+
+        val chooser = Intent.createChooser(sendIntent, getString(R.string.share_chooser_title))
+        startActivity(chooser)
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 }
-
-

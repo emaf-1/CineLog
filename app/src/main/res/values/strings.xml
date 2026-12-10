@@ -69,4 +69,9 @@
     </plurals>
 
     <string name="dot_separator" translatable="false"> · </string>
+
+    <string name="action_share">Condividi</string>
+    <string name="share_chooser_title">Condividi scheda tramite</string>
+    <string name="share_content_subject">CineLog: %1$s</string>
+    <string name="share_content_body">🎬 %1$s (%2$s)\nRegia: %3$s\n⭐ Pubblico: %4$.1f | ⭐ Critica: %5$.1f\n\n%6$s\n\nScoperto su CineLog!</string>
 </resources>
