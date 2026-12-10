@@ -26,6 +26,29 @@
     <string name="label_detail">Dettaglio</string>
     <string name="label_write_review">Scrivi recensione</string>
 
+    <!-- Home & Filtri -->
+    <string name="search_title_hint">Cerca titolo...</string>
+    <string name="filter_kind_label">Tipo:</string>
+    <string name="filter_genre_label">Genere:</string>
+
+    <string-array name="home_kind_options">
+        <item>Tutti</item>
+        <item>Film</item>
+        <item>Serie TV</item>
+    </string-array>
+
+    <string-array name="home_genre_options">
+        <item>Tutti</item>
+        <item>Fantascienza</item>
+        <item>Crime</item>
+        <item>Dramma</item>
+        <item>Commedia</item>
+        <item>Horror</item>
+        <item>Animazione</item>
+        <item>Thriller</item>
+        <item>Azione</item>
+    </string-array>
+
     <!-- Contenuti e Dettaglio -->
     <string name="poster_desc">Locandina</string>
     <string name="kind_film">Film</string>
@@ -33,6 +56,46 @@
     <string name="director_format">Regia: %1$s</string>
     <string name="avg_user_format">⭐ Pubblico: %1$.1f</string>
     <string name="avg_critic_format">⭐ Critica: %1$.1f</string>
+
+    <!-- Scrivi Recensione -->
+    <string name="write_review_title">Scrivi una recensione</string>
+    <string name="rating_format">Voto: %1$d</string>
+    <string name="hint_review_text">Scrivi qui la tua recensione...</string>
+    <string name="btn_publish_review">Pubblica</string>
+    <string name="toast_empty_review">Scrivi una recensione</string>
+    <string name="toast_review_published">Recensione pubblicata!</string>
+    <string name="toast_generic_error">Errore, riprova</string>
+
+    <!-- Proponi Titolo -->
+    <string name="propose_title_header">Proponi nuovo titolo</string>
+    <string name="hint_propose_title">Titolo *</string>
+    <string name="label_propose_genre">Genere *</string>
+    <string name="hint_propose_release">Data di uscita (YYYY-MM-DD) *</string>
+    <string name="hint_propose_director">Regista *</string>
+    <string name="hint_propose_poster">URL Poster (opzionale)</string>
+    <string name="hint_propose_synopsis">Sinossi *</string>
+    <string name="btn_submit_proposal">Invia proposta</string>
+    <string name="my_proposals_header">Le mie proposte</string>
+    <string name="no_proposals_yet">Non hai ancora inviato proposte.</string>
+    <string name="toast_fill_required_fields">Compila tutti i campi obbligatori (*)</string>
+    <string name="toast_proposal_sent">Proposta inviata!</string>
+    <string name="toast_proposal_error">Errore durante l\'invio</string>
+
+    <string-array name="propose_genre_options">
+        <item>Avventura</item>
+        <item>Azione</item>
+        <item>Commedia</item>
+        <item>Crime</item>
+        <item>Documentario</item>
+        <item>Dramma</item>
+        <item>Fantascienza</item>
+        <item>Fantasy</item>
+        <item>Giallo</item>
+        <item>Horror</item>
+        <item>Sentimentale</item>
+        <item>Storico</item>
+        <item>Thriller</item>
+    </string-array>
 
     <!-- Segnalazioni e Profilo -->
     <string name="dialog_report_title">Segnala recensione</string>
@@ -68,8 +131,8 @@
         <item quantity="other">%d titoli</item>
     </plurals>
 
+    <!-- Condivisione (Implicit Intent) -->
     <string name="dot_separator" translatable="false"> · </string>
-
     <string name="action_share">Condividi</string>
     <string name="share_chooser_title">Condividi scheda tramite</string>
     <string name="share_content_subject">CineLog: %1$s</string>

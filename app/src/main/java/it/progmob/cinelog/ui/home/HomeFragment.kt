@@ -6,32 +6,34 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.ProgressBar
 import android.widget.SearchView
-import android.widget.Spinner
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import it.progmob.cinelog.R
 import it.progmob.cinelog.adapter.ContentAdapter
-import androidx.navigation.fragment.findNavController
+import it.progmob.cinelog.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
 
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
     private val viewModel: HomeViewModel by viewModels()
     private lateinit var adapter: ContentAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_home, container, false)
+    ): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        binding.viewModel = viewModel
+        binding.lifecycleOwner = viewLifecycleOwner
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
 
         adapter = ContentAdapter { content ->
             val bundle = Bundle().apply {
@@ -39,42 +41,35 @@ class HomeFragment : Fragment() {
             }
             findNavController().navigate(R.id.action_home_to_detail, bundle)
         }
-        val rv = view.findViewById<RecyclerView>(R.id.rv_contents)
-        rv.layoutManager = LinearLayoutManager(requireContext())
-        rv.adapter = adapter
 
-
-        val progressBar = view.findViewById<ProgressBar>(R.id.progress_bar)
-
+        binding.rvContents.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvContents.adapter = adapter
 
         viewModel.contents.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
         }
-        viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            progressBar.visibility = if (loading) View.VISIBLE else View.GONE
-        }
 
-
-        val searchView = view.findViewById<SearchView>(R.id.search_view)
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
-                viewModel.setSearch(query ?: "")
+                viewModel.setSearch(query.orEmpty())
                 return true
             }
+
             override fun onQueryTextChange(newText: String?): Boolean {
-                viewModel.setSearch(newText ?: "")
+                viewModel.setSearch(newText.orEmpty())
                 return true
             }
         })
 
-
-        val kindSpinner = view.findViewById<Spinner>(R.id.spinner_kind)
-        val kindOptions = listOf("Tutti", "Film", "Serie TV")
-        val kindAdapter = ArrayAdapter(requireContext(),
-            android.R.layout.simple_spinner_item, kindOptions)
-        kindAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        kindSpinner.adapter = kindAdapter
-        kindSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+        val kindAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.home_kind_options,
+            android.R.layout.simple_spinner_item
+        ).apply {
+            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        binding.spinnerKind.adapter = kindAdapter
+        binding.spinnerKind.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, v: View?, pos: Int, id: Long) {
                 val kind = when (pos) {
                     1 -> "f"
@@ -83,24 +78,33 @@ class HomeFragment : Fragment() {
                 }
                 viewModel.setKindFilter(kind)
             }
+
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
 
-
-        val genreSpinner = view.findViewById<Spinner>(R.id.spinner_genre)
-        val genreOptions = listOf("Tutti", "Fantascienza", "Crime", "Dramma",
-            "Commedia", "Horror", "Animazione", "Thriller", "Azione")
-        val genreAdapter = ArrayAdapter(requireContext(),
-            android.R.layout.simple_spinner_item, genreOptions)
-        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        genreSpinner.adapter = genreAdapter
-        genreSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+        val genreOptions = resources.getStringArray(R.array.home_genre_options)
+        val genreAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            genreOptions
+        ).apply {
+            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        binding.spinnerGenre.adapter = genreAdapter
+        binding.spinnerGenre.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, v: View?, pos: Int, id: Long) {
                 val genre = if (pos == 0) "all" else genreOptions[pos]
                 viewModel.setGenreFilter(genre)
             }
+
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
+
         viewModel.loadContents()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
