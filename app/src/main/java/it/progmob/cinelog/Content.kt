@@ -3,7 +3,7 @@ package it.progmob.cinelog.model
 data class Content(
     val id: String = "",
     val title: String = "",
-    val kind: String = "f",         // f = film; s = serie
+    val kind: String = "f",
     val release: String = "",       // data "YYYY-MM-DD"
     val synopsis: String = "",
     val genre: String = "",

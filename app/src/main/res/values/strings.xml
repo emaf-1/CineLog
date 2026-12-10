@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name">CineLog</string>
 
-    <!-- FirebaseUI overrides -->
+    <!-- FirebaseUI -->
     <string name="fui_sign_in_default">Login</string>
     <string name="fui_title_register_email">Register</string>
     <string name="fui_sign_in_with_email">Login con email</string>
 
-    <!-- Welcome & Auth -->
+    <!-- Welcome -->
     <string name="welcome_message">Benvenuto su CineLog!</string>
     <string name="welcome_subtitle">Recensisci film e serie TV, scopri i voti del pubblico e della critica.</string>
     <string name="btn_login_register">Accedi / Registrati</string>
@@ -17,7 +17,7 @@
     <string name="guest_mode_subtitle">Accedi o registrati per scrivere recensioni e segnalare contenuti.</string>
     <string name="role_format">Ruolo: %1$s</string>
 
-    <!-- Bottom Navigation -->
+    <!-- Navigazione -->
     <string name="nav_catalog">Catalogo</string>
     <string name="nav_directors">Registi</string>
     <string name="nav_propose">Proponi</string>
@@ -26,17 +26,16 @@
     <string name="label_detail">Dettaglio</string>
     <string name="label_write_review">Scrivi recensione</string>
 
-    <!-- Home & Filtri -->
+    <!-- Home e ricerca -->
     <string name="search_title_hint">Cerca titolo...</string>
     <string name="filter_kind_label">Tipo:</string>
     <string name="filter_genre_label">Genere:</string>
-
     <string-array name="home_kind_options">
         <item>Tutti</item>
         <item>Film</item>
         <item>Serie TV</item>
     </string-array>
-
+    <!-- Generi -->
     <string-array name="home_genre_options">
         <item>Tutti</item>
         <item>Fantascienza</item>
@@ -49,7 +48,7 @@
         <item>Azione</item>
     </string-array>
 
-    <!-- Contenuti e Dettaglio -->
+    <!-- Dettaglio -->
     <string name="poster_desc">Locandina</string>
     <string name="kind_film">Film</string>
     <string name="kind_series">Serie TV</string>
@@ -57,7 +56,7 @@
     <string name="avg_user_format">⭐ Pubblico: %1$.1f</string>
     <string name="avg_critic_format">⭐ Critica: %1$.1f</string>
 
-    <!-- Scrivi Recensione -->
+    <!-- Scrittura recensione -->
     <string name="write_review_title">Scrivi una recensione</string>
     <string name="rating_format">Voto: %1$d</string>
     <string name="hint_review_text">Scrivi qui la tua recensione...</string>
@@ -66,7 +65,7 @@
     <string name="toast_review_published">Recensione pubblicata!</string>
     <string name="toast_generic_error">Errore, riprova</string>
 
-    <!-- Proponi Titolo -->
+    <!-- Proponi titolo -->
     <string name="propose_title_header">Proponi nuovo titolo</string>
     <string name="hint_propose_title">Titolo *</string>
     <string name="label_propose_genre">Genere *</string>
@@ -97,7 +96,7 @@
         <item>Thriller</item>
     </string-array>
 
-    <!-- Segnalazioni e Profilo -->
+    <!-- Segnalazioni -->
     <string name="dialog_report_title">Segnala recensione</string>
     <string name="dialog_report_msg">Vuoi segnalare questa recensione agli amministratori?</string>
     <string name="action_report">Segnala</string>
@@ -131,7 +130,7 @@
         <item quantity="other">%d titoli</item>
     </plurals>
 
-    <!-- Condivisione (Implicit Intent) -->
+    <!-- Condivisione -->
     <string name="dot_separator" translatable="false"> · </string>
     <string name="action_share">Condividi</string>
     <string name="share_chooser_title">Condividi scheda tramite</string>

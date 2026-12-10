@@ -11,7 +11,7 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- Intestazione: scritte a sinistra, locandina a destra -->
+        <!-- Intestazione: scritte e locandina -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
