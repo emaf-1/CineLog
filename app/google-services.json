@@ -14,6 +14,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "83672962827-i6f11gqndpqkl809fevob8iuui1o5r8c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "it.progmob.cinelog",
+            "certificate_hash": "41fa5df89772f745661aea3219133e46a2b831d7"
+          }
+        },
+        {
+          "client_id": "83672962827-lap6d4r0ri4anhb0v24lro45hhqu0nr5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "it.progmob.cinelog",
+            "certificate_hash": "3000fd52dfbbd870e9ba5d06de1dff3ca91c9dbc"
+          }
+        },
+        {
+          "client_id": "83672962827-lk2u25hgi2im36sp907a83i5morsjn45.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "it.progmob.cinelog",
+            "certificate_hash": "e760abeb7422d2e042f7c3dcb6b4b1364271e26a"
+          }
+        },
+        {
           "client_id": "83672962827-3g1ikrfnqsi3h5a7k0leepmjio0khkqd.apps.googleusercontent.com",
           "client_type": 3
         }
