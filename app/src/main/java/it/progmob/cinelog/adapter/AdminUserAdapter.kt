@@ -29,11 +29,8 @@ class AdminUserAdapter(
         val user = getItem(position)
         val ctx = holder.itemView.context
 
-        holder.binding.adminUserName.text = user.displayName.ifBlank {
-            ctx.getString(R.string.default_user_name)
-        }
-        holder.binding.adminUserEmail.text = user.email
-        holder.binding.adminUserRole.text = ctx.getString(R.string.role_format, user.role)
+        holder.binding.user = user
+        holder.binding.executePendingBindings()
 
         when (user.role) {
             "admin" -> {

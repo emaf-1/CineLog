@@ -29,7 +29,9 @@ class DirectorAdapter(
 
     override fun onBindViewHolder(holder: DirectorViewHolder, position: Int) {
         val item = getItem(position)
-        holder.binding.directorName.text = item.name
+        holder.binding.director = item
+        holder.binding.executePendingBindings()
+
         holder.binding.directorCount.text = holder.itemView.context.resources.getQuantityString(
             R.plurals.director_titles_count,
             item.titlesCount,

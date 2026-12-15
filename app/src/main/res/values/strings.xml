@@ -136,4 +136,17 @@
     <string name="filter_reviews_user">Pubblico</string>
     <string name="filter_reviews_critic">Critica</string>
     <string name="fab_add_review_desc">Aggiungi recensione</string>
+
+    <string name="ignore_report">Ignora segnalazione</string>
+    <string name="hide_review">Nascondi</string>
+    <string name="restore_review">Ripristina</string>
+    <string name="btn_reject_proposal">Rifiuta</string>
+    <string name="btn_approve_proposal">Accetta</string>
+    <string name="status_approved">Approvato</string>
+    <string name="status_pending">In attesa</string>
+    <string name="review_reported_badge">Segnalata</string>
+    <string name="review_rating_format">★ %1$d/10</string>
+    <string name="admin_review_title_format">%1$s · ★ %2$d/10</string>
+    <string name="admin_review_id_fallback">ID Film: %1$s</string>
+    <string name="admin_review_author_format">Utente: %1$s (%2$s)</string>
 </resources>

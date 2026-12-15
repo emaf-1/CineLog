@@ -1,43 +1,35 @@
 package it.progmob.cinelog.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import it.progmob.cinelog.R
-import it.progmob.cinelog.model.Content
 import coil.load
-import android.widget.ImageView
+import it.progmob.cinelog.R
+import it.progmob.cinelog.databinding.ItemContentBinding
+import it.progmob.cinelog.model.Content
 
 class ContentAdapter(
     private val onClick: (Content) -> Unit
 ) : ListAdapter<Content, ContentAdapter.ContentViewHolder>(DiffCallback()) {
 
-    inner class ContentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val title: TextView = itemView.findViewById(R.id.item_title)
-        val kind: TextView = itemView.findViewById(R.id.item_kind)
-        val genre: TextView = itemView.findViewById(R.id.item_genre)
-        val year: TextView = itemView.findViewById(R.id.item_year)
-        val poster: ImageView = itemView.findViewById(R.id.item_poster)
-    }
+    inner class ContentViewHolder(val binding: ItemContentBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ContentViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_content, parent, false)
-        return ContentViewHolder(view)
+        val binding = ItemContentBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
+        return ContentViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: ContentViewHolder, position: Int) {
         val content = getItem(position)
-        holder.title.text = content.title
-        holder.kind.text = if (content.kind == "f") "Film" else "Serie TV"
-        holder.genre.text = content.genre
-        holder.year.text = content.release.take(10)
+        holder.binding.content = content
+        holder.binding.executePendingBindings()
 
-        holder.poster.load(content.posterUrl.ifBlank { null }) {
+        holder.binding.itemPoster.load(content.posterUrl.ifBlank { null }) {
             placeholder(R.drawable.ic_poster_placeholder)
             error(R.drawable.ic_poster_placeholder)
         }
