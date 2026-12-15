@@ -71,7 +71,7 @@
             <Spinner
                 android:id="@+id/spinner_propose_genre"
                 android:layout_width="match_parent"
-                android:layout_height="44dp" />
+                android:layout_height="48dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"

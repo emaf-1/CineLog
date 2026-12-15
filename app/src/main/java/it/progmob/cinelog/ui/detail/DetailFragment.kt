@@ -75,12 +75,6 @@ class DetailFragment : Fragment() {
         binding.rvReviews.adapter = reviewAdapter
 
         viewModel.content.observe(viewLifecycleOwner) { content ->
-            binding.detailTitle.text = content.title
-            val kindLabel = if (content.kind == "f") {
-                getString(R.string.kind_film)
-            } else {
-                getString(R.string.kind_series)
-            }
             //da cancellare se funzionano
             //binding.detailMeta.text = "$kindLabel · ${content.genre} · ${content.release.take(4)}"
             //binding.detailDirector.text = getString(R.string.director_format, content.director)
@@ -98,8 +92,15 @@ class DetailFragment : Fragment() {
             reviewAdapter.submitList(list)
         }
 
-        viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            binding.detailProgress.visibility = if (loading) View.VISIBLE else View.GONE
+        viewModel.content.observe(viewLifecycleOwner) { content ->
+            binding.itemPoster.load(content.posterUrl.trim().ifBlank { null }) {
+                placeholder(R.drawable.ic_poster_placeholder)
+                error(R.drawable.ic_poster_placeholder)
+            }
+        }
+
+        viewModel.reviews.observe(viewLifecycleOwner) { list ->
+            reviewAdapter.submitList(list)
         }
 
         binding.reviewFilter.setOnCheckedChangeListener { _, checkedId ->

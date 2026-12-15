@@ -89,9 +89,6 @@ class AdminFragment : Fragment() {
             }
         }
 
-        viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            binding.adminProgress.visibility = if (loading) View.VISIBLE else View.GONE
-        }
 
         viewModel.pendingProposals.observe(viewLifecycleOwner) { list ->
             if (currentTab == 0) {
