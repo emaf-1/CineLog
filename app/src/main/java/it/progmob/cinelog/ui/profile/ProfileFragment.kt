@@ -33,7 +33,8 @@ class ProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewModel = viewModel
         val currentUser = FirebaseAuth.getInstance().currentUser
         if (currentUser == null) {
             binding.profileName.text = getString(R.string.guest_mode_title)

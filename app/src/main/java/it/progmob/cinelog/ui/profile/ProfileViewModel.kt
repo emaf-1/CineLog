@@ -13,27 +13,56 @@ class ProfileViewModel : ViewModel() {
     private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
-    private val _user = MutableLiveData<User>()
-    val user: LiveData<User> = _user
+    private val _user = MutableLiveData<User?>()
+    val user: LiveData<User?> = _user
 
-    private val _reviews = MutableLiveData<List<Review>>()
+    private val _reviews = MutableLiveData<List<Review>>(emptyList())
     val reviews: LiveData<List<Review>> = _reviews
 
-    fun loadUser() {
-        val currentUser = auth.currentUser ?: return
-        db.collection("users").document(currentUser.uid).get()
+    private val _isGuest = MutableLiveData<Boolean>()
+    val isGuest: LiveData<Boolean> = _isGuest
+
+    private val _isLoading = MutableLiveData<Boolean>(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    fun loadProfileData() {
+        val currentUser = auth.currentUser
+        if (currentUser == null) {
+            _isGuest.value = true
+            _user.value = null
+            _reviews.value = emptyList()
+            return
+        }
+
+        _isGuest.value = false
+        loadUser(currentUser.uid, currentUser.displayName, currentUser.email)
+        loadUserReviews(currentUser.uid)
+    }
+
+    private fun loadUser(uid: String, fallbackName: String?, fallbackEmail: String?) {
+        _isLoading.value = true
+        db.collection("users").document(uid).get()
             .addOnSuccessListener { doc ->
-                val u = doc.toObject(User::class.java) ?: User(
-                    uid = currentUser.uid,
-                    displayName = currentUser.displayName ?: "",
-                    email = currentUser.email ?: ""
+                val loadedUser = doc.toObject(User::class.java) ?: User(
+                    uid = uid,
+                    displayName = fallbackName.orEmpty(),
+                    email = fallbackEmail.orEmpty()
                 )
-                _user.value = u
+                _user.value = loadedUser
+                _isLoading.value = false
+            }
+            .addOnFailureListener {
+                _user.value = User(
+                    uid = uid,
+                    displayName = fallbackName.orEmpty(),
+                    email = fallbackEmail.orEmpty()
+                )
+                _isLoading.value = false
             }
     }
 
-    fun loadUserReviews() {
-        val uid = auth.currentUser?.uid ?: return
+    fun loadUserReviews(uid: String? = auth.currentUser?.uid) {
+        if (uid == null) return
 
         db.collectionGroup("reviews")
             .whereEqualTo("userId", uid)
@@ -53,17 +82,14 @@ class ProfileViewModel : ViewModel() {
             }
     }
 
-    fun deleteReview(review: Review, onSuccess: (() -> Unit)? = null) {
+    fun deleteReview(review: Review) {
         if (review.contentId.isBlank() || review.id.isBlank()) return
+
         db.collection("contents").document(review.contentId)
             .collection("reviews").document(review.id)
             .delete()
             .addOnSuccessListener {
-                if (onSuccess != null) {
-                    onSuccess.invoke()
-                } else {
-                    loadUserReviews()
-                }
+                loadUserReviews()
             }
     }
 }
