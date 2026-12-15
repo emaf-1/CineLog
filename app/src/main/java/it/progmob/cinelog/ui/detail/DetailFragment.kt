@@ -17,6 +17,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
 import com.google.firebase.auth.FirebaseAuth
 import it.progmob.cinelog.R
 import it.progmob.cinelog.adapter.ReviewAdapter
@@ -84,6 +85,11 @@ class DetailFragment : Fragment() {
             binding.detailSynopsis.text = content.synopsis
             binding.detailAvgUser.text = getString(R.string.avg_user_format, content.avgUserRating)
             binding.detailAvgCritic.text = getString(R.string.avg_critic_format, content.avgCriticRating)
+
+            binding.itemPoster.load(content.posterUrl.trim().ifBlank { null }) {
+                placeholder(R.drawable.ic_poster_placeholder)
+                error(R.drawable.ic_poster_placeholder)
+            }
         }
 
         viewModel.reviews.observe(viewLifecycleOwner) { list ->

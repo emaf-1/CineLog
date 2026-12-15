@@ -52,7 +52,8 @@
                 android:layout_width="75dp"
                 android:layout_height="96dp"
                 android:contentDescription="@string/poster_desc"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                app:srcCompat="@drawable/ic_poster_placeholder"/>
 
         </LinearLayout>
 
