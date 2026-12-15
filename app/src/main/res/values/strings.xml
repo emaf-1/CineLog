@@ -35,17 +35,23 @@
         <item>Film</item>
         <item>Serie TV</item>
     </string-array>
+
     <!-- Generi -->
-    <string-array name="home_genre_options">
+    <string-array name="genre_options">
         <item>Tutti</item>
-        <item>Fantascienza</item>
-        <item>Crime</item>
-        <item>Dramma</item>
-        <item>Commedia</item>
-        <item>Horror</item>
-        <item>Animazione</item>
-        <item>Thriller</item>
+        <item>Avventura</item>
         <item>Azione</item>
+        <item>Commedia</item>
+        <item>Crime</item>
+        <item>Documentario</item>
+        <item>Dramma</item>
+        <item>Fantascienza</item>
+        <item>Fantasy</item>
+        <item>Giallo</item>
+        <item>Horror</item>
+        <item>Romantico</item>
+        <item>Storico</item>
+        <item>Thriller</item>
     </string-array>
 
     <!-- Dettaglio -->
@@ -80,21 +86,7 @@
     <string name="toast_proposal_sent">Proposta inviata!</string>
     <string name="toast_proposal_error">Errore durante l\'invio</string>
 
-    <string-array name="propose_genre_options">
-        <item>Avventura</item>
-        <item>Azione</item>
-        <item>Commedia</item>
-        <item>Crime</item>
-        <item>Documentario</item>
-        <item>Dramma</item>
-        <item>Fantascienza</item>
-        <item>Fantasy</item>
-        <item>Giallo</item>
-        <item>Horror</item>
-        <item>Sentimentale</item>
-        <item>Storico</item>
-        <item>Thriller</item>
-    </string-array>
+
 
     <!-- Segnalazioni -->
     <string name="dialog_report_title">Segnala recensione</string>

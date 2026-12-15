@@ -82,7 +82,7 @@ class HomeFragment : Fragment() {
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
 
-        val genreOptions = resources.getStringArray(R.array.home_genre_options)
+        val genreOptions = resources.getStringArray(R.array.genre_options)
         val genreAdapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,

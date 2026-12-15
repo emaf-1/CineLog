@@ -35,7 +35,7 @@ class ProposeFragment : Fragment() {
 
         val genreAdapter = ArrayAdapter.createFromResource(
             requireContext(),
-            R.array.propose_genre_options,
+            R.array.genre_options,
             android.R.layout.simple_spinner_item
         ).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
