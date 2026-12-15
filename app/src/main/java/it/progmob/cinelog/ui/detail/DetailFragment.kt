@@ -41,7 +41,8 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewModel = viewModel
         contentId = arguments?.getString("contentId") ?: return
         val isLoggedIn = FirebaseAuth.getInstance().currentUser != null
 
@@ -80,11 +81,12 @@ class DetailFragment : Fragment() {
             } else {
                 getString(R.string.kind_series)
             }
-            binding.detailMeta.text = "$kindLabel · ${content.genre} · ${content.release.take(4)}"
-            binding.detailDirector.text = getString(R.string.director_format, content.director)
-            binding.detailSynopsis.text = content.synopsis
-            binding.detailAvgUser.text = getString(R.string.avg_user_format, content.avgUserRating)
-            binding.detailAvgCritic.text = getString(R.string.avg_critic_format, content.avgCriticRating)
+            //da cancellare se funzionano
+            //binding.detailMeta.text = "$kindLabel · ${content.genre} · ${content.release.take(4)}"
+            //binding.detailDirector.text = getString(R.string.director_format, content.director)
+            //binding.detailSynopsis.text = content.synopsis
+            //binding.detailAvgUser.text = getString(R.string.avg_user_format, content.avgUserRating)
+            //binding.detailAvgCritic.text = getString(R.string.avg_critic_format, content.avgCriticRating)
 
             binding.itemPoster.load(content.posterUrl.trim().ifBlank { null }) {
                 placeholder(R.drawable.ic_poster_placeholder)

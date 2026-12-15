@@ -130,4 +130,10 @@
     <string name="share_content_body">🎬 %1$s (%2$s)\nRegia: %3$s\n⭐ Pubblico: %4$.1f | ⭐ Critica: %5$.1f\n\n%6$s\n\nScoperto su CineLog!</string>
     <string name="my_reviews_header">Le mie recensioni</string>
     <string name="btn_logout">Logout</string>
+
+    <string name="reviews_section_header">Recensioni</string>
+    <string name="filter_reviews_all">Tutte</string>
+    <string name="filter_reviews_user">Pubblico</string>
+    <string name="filter_reviews_critic">Critica</string>
+    <string name="fab_add_review_desc">Aggiungi recensione</string>
 </resources>

@@ -38,7 +38,8 @@ class AdminFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewModel = viewModel
         binding.rvAdmin.layoutManager = LinearLayoutManager(requireContext())
 
         proposalAdapter = ProposalAdapter(
