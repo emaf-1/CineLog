@@ -7,6 +7,8 @@
         <item name="android:statusBarColor">@color/green_primary_dark</item>
         <item name="colorSecondaryContainer">@color/green_primary_dark</item>
         <item name="colorOnSecondaryContainer">@color/green_secondary_container</item>
+        <item name="colorPrimaryContainer">@color/green_primary_dark</item>
+        <item name="colorOnPrimaryContainer">@color/green_secondary_container</item>
     </style>
 
 </resources>

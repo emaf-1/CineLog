@@ -147,7 +147,9 @@
                 android:layout_gravity="end"
                 android:layout_marginTop="8dp"
                 android:contentDescription="@string/fab_add_review_desc"
-                app:srcCompat="@android:drawable/ic_input_add" />
+                app:backgroundTint="?attr/colorPrimary"
+                app:srcCompat="@android:drawable/ic_input_add"
+                app:tint="?attr/colorOnPrimary" />
 
             <ProgressBar
                 android:id="@+id/detail_progress"
