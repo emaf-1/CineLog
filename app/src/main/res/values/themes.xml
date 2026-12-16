@@ -2,6 +2,7 @@
 
     <style name="Base.Theme.CineLog" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorPrimaryVariant">@color/green_primary_dark</item>
         <item name="android:statusBarColor">@color/green_primary_dark</item>
         <item name="colorSecondaryContainer">@color/green_secondary_container</item>
@@ -10,4 +11,9 @@
     </style>
 
     <style name="Theme.CineLog" parent="Base.Theme.CineLog" />
+
+    <style name="ThemeOverlay.CineLog.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@android:color/white</item>
+    </style>
+
 </resources>

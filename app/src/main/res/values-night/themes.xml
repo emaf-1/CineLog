@@ -1,7 +1,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.CineLog" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryVariant">@color/green_primary_dark</item>
+        <item name="android:statusBarColor">@color/green_primary_dark</item>
+        <item name="colorSecondaryContainer">@color/green_primary_dark</item>
+        <item name="colorOnSecondaryContainer">@color/green_secondary_container</item>
     </style>
+
 </resources>
